@@ -86,10 +86,10 @@ static NSString *reading(double value, NSInteger column) {
 }
 @end
 
-@interface Activity : NSObject <NSApplicationDelegate, NSWindowDelegate, NSTableViewDataSource, NSTableViewDelegate, NSMenuDelegate>
+@interface Pulse : NSObject <NSApplicationDelegate, NSWindowDelegate, NSTableViewDataSource, NSTableViewDelegate, NSMenuDelegate>
 @end
 
-@implementation Activity {
+@implementation Pulse {
     NSWindow *window;
     NSTableView *list;
     NSTextField *footer;
@@ -110,10 +110,10 @@ static NSString *reading(double value, NSInteger column) {
     sortColumn = 1;
     NSMenu *bar = [NSMenu new];
     NSMenu *app = [NSMenu new];
-    [bar addItemWithTitle:@"Activity" action:nil keyEquivalent:@""].submenu = app;
-    [app addItemWithTitle:@"Hide Activity" action:@selector(hide:) keyEquivalent:@"h"];
+    [bar addItemWithTitle:@"Pulse" action:nil keyEquivalent:@""].submenu = app;
+    [app addItemWithTitle:@"Hide Pulse" action:@selector(hide:) keyEquivalent:@"h"];
     [app addItem:NSMenuItem.separatorItem];
-    [app addItemWithTitle:@"Quit Activity" action:@selector(terminate:) keyEquivalent:@"q"];
+    [app addItemWithTitle:@"Quit Pulse" action:@selector(terminate:) keyEquivalent:@"q"];
     NSMenu *file = [[NSMenu alloc] initWithTitle:@"Window"];
     [bar addItemWithTitle:@"Window" action:nil keyEquivalent:@""].submenu = file;
     [file addItemWithTitle:@"Minimize" action:@selector(performMiniaturize:) keyEquivalent:@"m"];
@@ -123,12 +123,12 @@ static NSString *reading(double value, NSInteger column) {
     window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 825, 380)
         styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable
         backing:NSBackingStoreBuffered defer:NO];
-    window.title = @"Activity";
+    window.title = @"Pulse";
     window.releasedWhenClosed = NO;
     window.delegate = self;
     window.contentMinSize = NSMakeSize(712, 208);
     window.toolbarStyle = NSWindowToolbarStyleUnifiedCompact;
-    window.toolbar = [[NSToolbar alloc] initWithIdentifier:@"Activity"];
+    window.toolbar = [[NSToolbar alloc] initWithIdentifier:@"Pulse"];
     window.toolbar.showsBaselineSeparator = YES;
     sensors = [Temperatures new];
     if (sensors) {
@@ -407,7 +407,7 @@ static NSString *reading(double value, NSInteger column) {
 int main(void) {
     @autoreleasepool {
         NSApplication *app = NSApplication.sharedApplication;
-        Activity *delegate = [Activity new];
+        Pulse *delegate = [Pulse new];
         app.delegate = delegate;
         [app run];
     }
